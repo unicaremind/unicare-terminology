@@ -1,0 +1,64 @@
+{
+  "package": "hl7.fhir.r4.core",
+  "package_version": "4.0.1",
+  "license": "CC0-1.0",
+  "sha256": "ebd7731df7d36b5b7d39d5fb6c9d77b44bb7fe5742f1a2e87f164738c3289d44",
+  "source": "https://packages.fhir.org/hl7.fhir.r4.core/4.0.1",
+  "apply": true,
+  "resources": [
+    {
+      "url": "http://terminology.hl7.org/CodeSystem/v2-0351",
+      "version": "2.9",
+      "member": "package/CodeSystem-v2-0351.json",
+      "concepts": 13
+    },
+    {
+      "url": "http://terminology.hl7.org/CodeSystem/v2-0350",
+      "version": "2.9",
+      "member": "package/CodeSystem-v2-0350.json",
+      "concepts": 79
+    },
+    {
+      "url": "http://terminology.hl7.org/CodeSystem/v2-0456",
+      "version": "2.9",
+      "member": "package/CodeSystem-v2-0456.json",
+      "concepts": 7
+    },
+    {
+      "url": "http://terminology.hl7.org/CodeSystem/v2-0895",
+      "version": "2.9",
+      "member": "package/CodeSystem-v2-0895.json",
+      "concepts": 5
+    }
+  ],
+  "verification": [
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0350",
+      "system_version": "2.9",
+      "total": 79,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0351",
+      "system_version": "2.9",
+      "total": 13,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0456",
+      "system_version": "2.9",
+      "total": 7,
+      "missing": 0,
+      "extra": 0
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0895",
+      "system_version": "2.9",
+      "total": 5,
+      "missing": 0,
+      "extra": 0
+    }
+  ]
+}

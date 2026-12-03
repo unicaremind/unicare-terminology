@@ -1,0 +1,251 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:unicare:portable:terminology-attestation:1",
+  "$defs": {
+    "TerminologyRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "1.0"
+        },
+        "provider": {
+          "const": "unicare-terminology"
+        },
+        "scope": {
+          "const": "global"
+        },
+        "system": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])",
+          "not": {
+            "enum": [
+              "active",
+              "latest",
+              "current"
+            ]
+          }
+        },
+        "snapshot_ref": {
+          "type": "string",
+          "pattern": "^urn:sha256:[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "digest": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "contract_version",
+        "provider",
+        "scope",
+        "system",
+        "version",
+        "snapshot_ref",
+        "digest"
+      ]
+    },
+    "TerminologyResolutionRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "1.0"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "terminology_ref": {
+          "$ref": "#/$defs/TerminologyRef"
+        },
+        "codes": {
+          "type": "array",
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128,
+            "pattern": "^\\S+(?![\\s\\S])"
+          }
+        }
+      },
+      "required": [
+        "contract_version",
+        "tenant_id",
+        "request_id",
+        "terminology_ref",
+        "codes"
+      ]
+    },
+    "TerminologyResolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "contract_version": {
+          "const": "1.0"
+        },
+        "provider_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "tenant_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "request_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256,
+          "pattern": "^\\S+(?![\\s\\S])"
+        },
+        "terminology_ref": {
+          "$ref": "#/$defs/TerminologyRef"
+        },
+        "results": {
+          "type": "array",
+          "maxItems": 256,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "code": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128,
+                "pattern": "^\\S+(?![\\s\\S])"
+              },
+              "status": {
+                "enum": [
+                  "active",
+                  "retired",
+                  "unknown",
+                  "not_selectable"
+                ]
+              }
+            },
+            "required": [
+              "code",
+              "status"
+            ]
+          }
+        }
+      },
+      "required": [
+        "contract_version",
+        "provider_version",
+        "tenant_id",
+        "request_id",
+        "terminology_ref",
+        "results"
+      ]
+    },
+    "TerminologyAttestation": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema_version": {
+          "const": "1"
+        },
+        "purpose": {
+          "const": "terminology-resolution"
+        },
+        "issuer": {
+          "const": "unicare-terminology"
+        },
+        "audience": {
+          "const": "unicare-openchs"
+        },
+        "environment": {
+          "enum": [
+            "test",
+            "production"
+          ]
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "resolution_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}(?![\\s\\S])"
+        },
+        "signature": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "scheme": {
+              "const": "Ed25519"
+            },
+            "key_id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 256,
+              "pattern": "^\\S+(?![\\s\\S])"
+            },
+            "value": {
+              "type": "string",
+              "minLength": 88,
+              "maxLength": 88
+            }
+          },
+          "required": [
+            "scheme",
+            "key_id",
+            "value"
+          ]
+        }
+      },
+      "required": [
+        "schema_version",
+        "purpose",
+        "issuer",
+        "audience",
+        "environment",
+        "issued_at",
+        "expires_at",
+        "resolution_sha256",
+        "signature"
+      ]
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "resolution": {
+      "$ref": "#/$defs/TerminologyResolution"
+    },
+    "attestation": {
+      "$ref": "#/$defs/TerminologyAttestation"
+    }
+  },
+  "required": [
+    "resolution",
+    "attestation"
+  ]
+}

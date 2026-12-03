@@ -1,0 +1,27 @@
+{
+  "package": "ihe.formatcode.fhir.r4",
+  "package_version": "1.6.0",
+  "license": "CC-BY-4.0",
+  "sha256": "9c736015b9098227dfe47aa3275d468c71c33ecc31557116a72b17a3d8dcace9",
+  "source": "https://profiles.ihe.net/fhir/ihe.formatcode.fhir/package.r4.tgz",
+  "apply": true,
+  "resources": [
+    {
+      "url": "http://ihe.net/fhir/ihe.formatcode.fhir/CodeSystem/formatcode",
+      "version": "1.6.0",
+      "member": "package/CodeSystem-formatcode.json",
+      "concepts": 106
+    }
+  ],
+  "verification": {
+    "url": "http://terminology.hl7.org/ValueSet/v3-HL7FormatCodes",
+    "total": 100,
+    "missing": 0,
+    "extra": 0,
+    "display_and_version_match": true,
+    "note": "ValueSet applies active status filter to the 106-code IHE CodeSystem and includes the existing HL7 v3 document format CodeSystem."
+  },
+  "tests": {
+    "passed": 277
+  }
+}

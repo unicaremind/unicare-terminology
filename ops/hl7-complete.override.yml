@@ -1,0 +1,3 @@
+services:
+  unicare-terminology:
+    image: unicare/terminology:0.3.3-hl7-complete

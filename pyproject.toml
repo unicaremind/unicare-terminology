@@ -1,0 +1,12 @@
+[project]
+name='unicare-terminology'
+version='0.1.0'
+requires-python='>=3.12'
+dependencies=['pydantic>=2.10','pyyaml>=6.0','fastapi>=0.115','uvicorn>=0.30','lxml>=5.0','rdflib>=7.0','httpx>=0.27','python-jose[cryptography]>=3.3','prometheus-client>=0.20','jsonschema==4.26.0','cryptography==46.0.7']
+[tool.setuptools.packages.find]
+where=['src']
+[tool.setuptools.package-data]
+unicare_terminology = ['data/**/*.yaml', 'data/**/*.jsonl', 'data/**/*.md', 'contracts/*.json']
+[project.optional-dependencies]
+nats = ['nats-py>=2.9']
+postgres = ['psycopg[binary]>=3.2','asyncpg>=0.30']

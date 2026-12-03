@@ -1,0 +1,60 @@
+{
+  "snapshots": [
+    {
+      "source": "https://www2a.cdc.gov/vaccines/iis/iisstandards/XML2.asp?rpt=cvx",
+      "sha256": "2ad93f58207fe7a13b6741e0e5a14f22a974c22e765ffdb9b7fbe3650f74128d",
+      "url": "http://hl7.org/fhir/sid/cvx",
+      "version": "sha256-2ad93f58207fe7a13b6741e0e5a14f22a974c22e765ffdb9b7fbe3650f74128d",
+      "records": 290,
+      "source_status_counts": {
+        "Active": 115,
+        "Inactive": 118,
+        "Non-US": 39,
+        "Never Active": 18
+      },
+      "max_record_updated": "2026-09-10",
+      "apply": true,
+      "snapshot_file": "reports/sources/cdc/cvx-2ad93f58207f.xml"
+    },
+    {
+      "source": "https://www2a.cdc.gov/vaccines/iis/iisstandards/XML2.asp?rpt=mvx",
+      "sha256": "19ea7a8260cee359448022fc2513bb79d15631374d5aa1e075b01e90e61f72eb",
+      "url": "http://hl7.org/fhir/sid/mvx",
+      "version": "sha256-19ea7a8260cee359448022fc2513bb79d15631374d5aa1e075b01e90e61f72eb",
+      "records": 89,
+      "source_status_counts": {
+        "Inactive": 53,
+        "Active": 36
+      },
+      "max_record_updated": "2026-04-14",
+      "apply": true,
+      "snapshot_file": "reports/sources/cdc/mvx-19ea7a8260ce.xml"
+    }
+  ],
+  "verification": [
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0292",
+      "total": 290,
+      "missing": 0,
+      "extra": 0,
+      "display_and_version_match": true,
+      "database_source_status_preserved": true
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0227",
+      "total": 89,
+      "missing": 0,
+      "extra": 0,
+      "display_and_version_match": true,
+      "database_source_status_preserved": true
+    }
+  ],
+  "tests": {
+    "passed": 275
+  },
+  "materialization": {
+    "formal_materialized": 2470,
+    "unsupported_formal": 63,
+    "members": 561388
+  }
+}

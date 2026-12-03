@@ -1,0 +1,9 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE IF NOT EXISTS terminology_resource (id bigserial primary key, resource_type text not null, canonical_url text not null, version text not null, status text not null default 'draft', resource jsonb not null, published_at timestamptz, unique(resource_type, canonical_url, version));
+CREATE TABLE IF NOT EXISTS terminology_concept (id bigserial primary key, system text not null, code text not null, version text not null, display text, status text not null default 'active', properties jsonb not null default '{}', display_embedding vector(1536), unique(system, code, version));
+CREATE TABLE IF NOT EXISTS terminology_relationship (source_id bigint references terminology_concept(id) on delete cascade, target_id bigint references terminology_concept(id) on delete cascade, relationship text not null, properties jsonb not null default '{}', primary key(source_id,target_id,relationship));
+CREATE TABLE IF NOT EXISTS terminology_mapping (id bigserial primary key, map_url text not null, version text not null, source_system text not null, source_code text not null, target_system text not null, target_code text not null, equivalence text not null default 'equivalent', confidence numeric, properties jsonb not null default '{}', unique(map_url,version,source_system,source_code,target_system,target_code));
+CREATE TABLE IF NOT EXISTS terminology_change (id bigserial primary key, event_type text not null, resource_type text not null, canonical_url text, version text, status text, actor text, occurred_at timestamptz not null default now(), payload jsonb not null default '{}');
+CREATE INDEX IF NOT EXISTS terminology_concept_system_code_idx ON terminology_concept(system,code);
+CREATE INDEX IF NOT EXISTS terminology_concept_embedding_idx ON terminology_concept USING hnsw (display_embedding vector_cosine_ops);
+CREATE INDEX IF NOT EXISTS terminology_change_occurred_idx ON terminology_change(occurred_at,id);

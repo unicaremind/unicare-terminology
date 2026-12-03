@@ -1,0 +1,14 @@
+{
+  "package": "unicare-portable-contracts",
+  "package_version": "0.1.0",
+  "contract_version": "1.0",
+  "schema_id": "urn:unicare:portable:terminology:1.0",
+  "sha256": "c9ff52aad32505a14314c87edfc29b0cc0bde8dc3e49eaa821d1b12a9bc6d14e",
+  "source": "unicare-contracts/src/unicare_portable_contracts/schemas/terminology-1.0.schema.json",
+  "attestation": {
+    "schema_sha256": "676e1b9c41e392930713f04bb27b41767fca6f99528131942b9bcd5447b10d16",
+    "module_sha256": "231f1b9d74f469b43ee29fae083592e61f6c5bb0ee0f7c6c814f8f1e4d88c4d5",
+    "source_package": "unicare-portable-contracts",
+    "contract_version": "1"
+  }
+}

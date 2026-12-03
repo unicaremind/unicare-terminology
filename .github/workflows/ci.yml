@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  hygiene-and-license-guard:
+    name: Restricted Data & Private IP Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Reject licensed vocabulary files and internal leaks
+        run: |
+          set -euo pipefail
+          # Block SNOMED / UMLS / RRF / WHO ICD-11 / internal migration artifacts
+          FORBIDDEN=$(git ls-files | grep -iE '(^data/releases/|snomed-.*\.jsonl|\.rrf$|icd11-mms-crosswalk|nhsa-.*crosswalk|vault-migration)' || true)
+          if [ -n "$FORBIDDEN" ]; then
+            echo "ERROR: Restricted vocabulary or internal migration files tracked in Git:"
+            echo "$FORBIDDEN"
+            exit 1
+          fi
+          # Block hardcoded server paths and private RFC1918 IPs
+          LEAKS=$(git grep -n -E '(/home/ecs-user/|172\.23\.|10\.[0-9]+\.[0-9]+\.[0-9]+|192\.168\.)' -- ':!.github/workflows/ci.yml' || true)
+          if [ -n "$LEAKS" ]; then
+            echo "ERROR: Hardcoded internal path or private IP detected:"
+            echo "$LEAKS"
+            exit 1
+          fi
+
+  unit-tests:
+    name: Python 3.12 Unit Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . pytest pytest-asyncio
+      - name: Run offline unit tests
+        run: |
+          PYTHONPATH=src pytest tests/test_dsn.py tests/test_atc_import.py -q

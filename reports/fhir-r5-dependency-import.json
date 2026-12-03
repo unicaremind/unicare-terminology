@@ -1,0 +1,47 @@
+{
+  "package": "hl7.fhir.r5.core",
+  "package_version": "5.0.0",
+  "license": "CC0-1.0",
+  "sha256": "74b27cd1bfce9e80eaceac431edf230b0945a443564fbf5512f82e5fa50a80d4",
+  "source": "https://packages.fhir.org/hl7.fhir.r5.core/5.0.0",
+  "apply": true,
+  "resources": [
+    {
+      "url": "http://hl7.org/fhir/device-status",
+      "version": "5.0.0",
+      "member": "package/CodeSystem-device-status.json",
+      "concepts": 3
+    },
+    {
+      "url": "http://hl7.org/fhir/organization-role",
+      "version": "5.0.0",
+      "member": "package/CodeSystem-organization-role.json",
+      "concepts": 8
+    }
+  ],
+  "verification": [
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0962",
+      "imported_system": "http://hl7.org/fhir/device-status",
+      "system_version": "5.0.0",
+      "imported_concepts": 3,
+      "total": 3,
+      "missing": 0,
+      "extra": 0,
+      "displays_and_versions_match": true
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/organization-affiliation-role",
+      "imported_system": "http://hl7.org/fhir/organization-role",
+      "system_version": "5.0.0",
+      "imported_concepts": 8,
+      "total": 29,
+      "missing": 0,
+      "extra": 0,
+      "displays_and_versions_match": true
+    }
+  ],
+  "tests": {
+    "passed": 264
+  }
+}

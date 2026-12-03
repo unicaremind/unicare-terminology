@@ -1,0 +1,23 @@
+unicare-terminology
+Copyright 2026 UniCareMind Contributors
+
+This product includes software developed by UniCareMind Contributors.
+
+IMPORTANT VOCABULARY & LICENSING NOTICE
+=======================================
+
+The open-source distribution of ``unicare-terminology`` contains ONLY software
+source code, FHIR/crosswalk importers, schema migrations, and minimal public
+seed examples.
+
+It does NOT bundle or redistribute proprietary or license-restricted medical
+terminologies, including but not limited to:
+- SNOMED CT (SNOMED International Affiliate License required)
+- UMLS Metathesaurus / RxNorm (NLM UMLS License required)
+- LOINC (Regenstrief Institute License required)
+- WHO ICD-11 / ICD-10 official release distributions
+- Regional/national payer or clinical crosswalk packs (e.g., NHSA)
+
+Operators deploying ``unicare-terminology`` MUST obtain appropriate licenses
+directly from the respective terminology authorities and import releases at
+runtime via the provided CLI importers or ``TERMINOLOGY_CROSSWALK_PATH``.

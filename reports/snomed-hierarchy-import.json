@@ -1,0 +1,18 @@
+{
+  "version": "20260301",
+  "apply": true,
+  "release": "SnomedCT_ManagedServiceUS_PRODUCTION_US1000124_20260301T120000Z",
+  "sha256": {
+    "sct2_Concept_Snapshot_US1000124_20260301.txt": "13832728ff41c71bd986d445ada886d4168aef7dd4bba702abbf187298eda4be",
+    "sct2_Description_Snapshot-en_US1000124_20260301.txt": "f92ba840b7270253515afac0c1db512e5f442b8fa8c546a4dcb128c608bf0dd5",
+    "sct2_Relationship_Snapshot_US1000124_20260301.txt": "43208c98e4ec7b02ed4185a58e33f13dd816c6bddd1e85faf04e2ca50251fe9d"
+  },
+  "active_concepts": 386110,
+  "stored_concepts": 383874,
+  "missing_active_concepts": 2236,
+  "stored_outside_active_snapshot": 0,
+  "snapshot_edges": 641727,
+  "unresolved_edges": 0,
+  "inserted_edges": 641727,
+  "verified_missing_edges": 0
+}

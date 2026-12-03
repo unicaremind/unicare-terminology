@@ -1,0 +1,66 @@
+# Cross-terminology mapping seed — PUBLIC-DOMAIN entries only.
+#
+# SCOPE / LICENSING (item 1②): UMLS, full SNOMED CT, and the complete MeSH
+# vocabularies are LICENSED data and MUST NOT be vendored into this repository.
+# This file carries only a small set of public-domain / openly-redistributable
+# mappings, sufficient to exercise the CrosswalkRegistry and document the schema.
+# A deployment injects its licensed crosswalk tables at runtime through a
+# CrosswalkLoader (see loader.py); this seed is the always-available fallback.
+#
+# Each entry maps one (from_system, from_code) to one or more target codings.
+# `mapping_source` names the authority; `confidence` is 0.0-1.0. Systems must be
+# admitted code systems (shared.contracts.schemas.medical_coding.admitted_systems).
+version: "2025.1"
+mappings:
+  # RxNorm <-> ATC — both WHO/NLM public reference data.
+  - from_system: RXNORM
+    from_code: "1191"        # Aspirin (RxNorm ingredient)
+    to:
+      - system: ATC
+        code: "B01AC06"      # acetylsalicylic acid, platelet aggregation inhibitor
+        display: "Acetylsalicylic acid"
+    mapping_source: "RxNorm-ATC-public-2025"
+    confidence: 0.98
+  - from_system: RXNORM
+    from_code: "253337"      # Bevacizumab (RxNorm ingredient)
+    to:
+      - system: ATC
+        code: "L01FG01"      # bevacizumab, VEGF/VEGFR inhibitor
+        display: "Bevacizumab"
+    mapping_source: "RxNorm-ATC-public-2025"
+    confidence: 0.98
+    # Name aliases for terminology lookup (case-insensitive).
+    # Enables LLM-extracted entity names (e.g. "贝伐珠单抗") to resolve to codes.
+    aliases:
+      - "Bevacizumab"
+      - "贝伐珠单抗"
+      - "贝伐单抗"
+  # ICD-10 <-> MeSH — public crosswalk for literature alignment.
+  # Chinese aliases matter here: the corpus is Chinese-language regulatory text,
+  # so the extractor emits 高血压 rather than "Hypertension".
+  - from_system: ICD_10
+    from_code: "I10"         # Essential (primary) hypertension
+    to:
+      - system: MESH
+        code: "D006973"      # Hypertension
+        display: "Hypertension"
+    mapping_source: "ICD10-MeSH-public-2025"
+    confidence: 0.95
+    aliases:
+      - "Hypertension"
+      - "高血压"
+      - "原发性高血压"
+      - "高血压病"
+  - from_system: ICD_10
+    from_code: "E11"         # Type 2 diabetes mellitus
+    to:
+      - system: MESH
+        code: "D003924"      # Diabetes Mellitus, Type 2
+        display: "Diabetes Mellitus, Type 2"
+    mapping_source: "ICD10-MeSH-public-2025"
+    confidence: 0.95
+    aliases:
+      - "Type 2 diabetes mellitus"
+      - "2型糖尿病"
+      - "二型糖尿病"
+      - "非胰岛素依赖型糖尿病"

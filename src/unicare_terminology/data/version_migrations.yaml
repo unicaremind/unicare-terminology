@@ -1,0 +1,26 @@
+# Terminology version migrations — retired code -> successor (item 1③).
+#
+# Seeds the TerminologyVersionMap. PUBLIC reference mappings only; a deployment
+# extends this with its licensed migration tables. The successor `system` must be
+# an admitted code system (shared.contracts.schemas.medical_coding.admitted_systems).
+#
+# The canonical case is the WHO ICD-10 -> ICD-11 transition. Entries below are a
+# small illustrative public subset, not a complete migration table.
+version: "2024.1"
+retirements:
+  - system: ICD_10
+    code: "I10"                # Essential (primary) hypertension
+    successor:
+      system: ICD_11
+      code: "BA00"             # Essential hypertension
+      display: "Essential hypertension"
+    migration_source: "WHO-ICD10-ICD11-2024"
+    detail: "ICD-10 chapter IX -> ICD-11 BA00"
+  - system: ICD_10
+    code: "E11"                # Type 2 diabetes mellitus
+    successor:
+      system: ICD_11
+      code: "5A11"             # Type 2 diabetes mellitus
+      display: "Type 2 diabetes mellitus"
+    migration_source: "WHO-ICD10-ICD11-2024"
+    detail: "ICD-10 chapter IV -> ICD-11 5A11"

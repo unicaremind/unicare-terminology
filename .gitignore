@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.env
+.env.*
+# Licensed / restricted external vocabulary releases (never commit)
+data/releases/
+*.rrf
+*.RRF
+*snomed*.jsonl
+src/unicare_terminology/data/who/
+src/unicare_terminology/data/nhsa/
+src/unicare_terminology/data/curated/
+reports/vault-migration*

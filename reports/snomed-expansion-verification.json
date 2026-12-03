@@ -1,0 +1,102 @@
+{
+  "release": "SnomedCT_ManagedServiceUS_PRODUCTION_US1000124_20260301T120000Z",
+  "verification": [
+    {
+      "url": "http://terminology.hl7.org/ValueSet/device-kind",
+      "root": "49062001",
+      "expected_members": 13666,
+      "actual_members": 13666,
+      "missing": 0,
+      "extra": 0,
+      "seconds": 24.555
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/edible-substance-type",
+      "root": "762766007",
+      "expected_members": 2404,
+      "actual_members": 2404,
+      "missing": 0,
+      "extra": 0,
+      "seconds": 20.835
+    },
+    {
+      "url": "http://terminology.hl7.org/ValueSet/v2-0961",
+      "root": "49062001",
+      "expected_members": 13666,
+      "actual_members": 13666,
+      "missing": 0,
+      "extra": 0,
+      "seconds": 109.707
+    }
+  ],
+  "http_verification": {
+    "health": {
+      "status": "ok",
+      "crosswalks": 4,
+      "names": 22,
+      "retirements": 2,
+      "database": "ok",
+      "tenant_table": "ok",
+      "globalCodes": 112
+    },
+    "expansions": [
+      {
+        "url": "http://terminology.hl7.org/ValueSet/device-kind",
+        "total": 13666,
+        "seconds": 0.858,
+        "sample": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1003474008",
+            "display": "Oral specimen collection swab",
+            "version": "20260301"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1003475009",
+            "display": "Cardiac irreversible electroporation system catheter",
+            "version": "20260301"
+          }
+        ]
+      },
+      {
+        "url": "http://terminology.hl7.org/ValueSet/edible-substance-type",
+        "total": 2404,
+        "seconds": 0.46,
+        "sample": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1003736004",
+            "display": "Mammalian milk based food",
+            "version": "20260301"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "102258003",
+            "display": "Gliadin",
+            "version": "20260301"
+          }
+        ]
+      },
+      {
+        "url": "http://terminology.hl7.org/ValueSet/v2-0961",
+        "total": 13666,
+        "seconds": 0.82,
+        "sample": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1003474008",
+            "display": "Oral specimen collection swab",
+            "version": "20260301"
+          },
+          {
+            "system": "http://snomed.info/sct",
+            "code": "1003475009",
+            "display": "Cardiac irreversible electroporation system catheter",
+            "version": "20260301"
+          }
+        ]
+      }
+    ]
+  }
+}
