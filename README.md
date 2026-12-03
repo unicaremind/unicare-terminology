@@ -70,4 +70,22 @@ python -m unicare_terminology.cli.bootstrap --hl7-path /mnt/releases/hl7_full/si
 
 `bootstrap` 只执行 terminology 仓库自己的迁移、全局种子和可选 HL7 导入，不读取 Vault 的数据库变量。
 
+## 与 `unicare-align` 联动
+
+`unicare_terminology.align_adapter.AlignTerminologyAdapter` 实现了 `unicare_align.ports.TerminologyPort`，可零耦合将 FHIR `$lookup` 接入 `unicare-align` 的 OMOP CDM v5.4 转换流程：
+
+```python
+from unicare_terminology.align_adapter import AlignTerminologyAdapter, build_omop_concept_map
+from unicare_align import fhir_to_omop
+
+adapter = AlignTerminologyAdapter.from_base_url("http://localhost:8080")
+concept_map = build_omop_concept_map(
+    [("http://hl7.org/fhir/sid/icd-10-cm", "E11.9"), ("http://loinc.org", "4548-4")],
+    adapter=adapter,
+    default_version="2026.1",
+    system_versions={"http://loinc.org": "2.82"},
+)
+omop = fhir_to_omop(fhir_bundle, concept_map=concept_map)
+```
+
 固定术语快照与分组接入见 [契约说明](docs/architecture/PINNED_CODE_RESOLUTION.md)。

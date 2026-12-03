@@ -43,4 +43,4 @@ jobs:
           pip install -e . pytest pytest-asyncio
       - name: Run offline unit tests
         run: |
-          PYTHONPATH=src pytest tests/test_dsn.py tests/test_atc_import.py -q
+          PYTHONPATH=src pytest tests/test_dsn.py tests/test_atc_import.py tests/test_align_adapter.py -q
