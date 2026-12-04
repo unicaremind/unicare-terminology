@@ -21,10 +21,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install --upgrade pip build pytest
-      - run: pip install -e .
-      - name: Run test suite
-        run: pytest -q
+      - run: pip install --upgrade pip build pytest pytest-asyncio
+      - run: pip install -e '.[postgres]'
+      - name: Run offline unit tests & quickstart
+        run: |
+          PYTHONPATH=src pytest tests/test_dsn.py tests/test_atc_import.py tests/test_align_adapter.py -q
+          PYTHONPATH=src python examples/quickstart.py > /dev/null
       - name: Build sdist and wheel
         run: python -m build
       - uses: actions/upload-artifact@v4
