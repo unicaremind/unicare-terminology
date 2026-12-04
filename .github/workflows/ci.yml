@@ -40,7 +40,8 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -e . pytest pytest-asyncio
-      - name: Run offline unit tests
+          pip install -e '.[postgres]' pytest pytest-asyncio
+      - name: Run offline unit tests & quickstart
         run: |
           PYTHONPATH=src pytest tests/test_dsn.py tests/test_atc_import.py tests/test_align_adapter.py -q
+          PYTHONPATH=src python examples/quickstart.py > /dev/null
