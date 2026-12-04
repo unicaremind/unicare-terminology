@@ -1,8 +1,15 @@
 # unicare-terminology
 
-统一管理 UniCareOS、UniCareVault 和病例质控服务使用的 CodeSystem、ValueSet、ConceptMap、名称解析与术语版本策略。
+开源 FHIR R4 医学术语治理与跨标准映射服务，统一管理 CodeSystem、ValueSet、ConceptMap、名称解析与固定版本快照策略（Apache-2.0）。
 
-## 运行
+## 30 秒快速体验（无需数据库）
+
+```bash
+pip install -e .
+python examples/quickstart.py
+```
+
+## 运行在线服务
 
 ```bash
 pip install -e .
