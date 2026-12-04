@@ -1,12 +1,50 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name='unicare-terminology'
-version='0.1.0'
-requires-python='>=3.12'
-dependencies=['pydantic>=2.10','pyyaml>=6.0','fastapi>=0.115','uvicorn>=0.30','lxml>=5.0','rdflib>=7.0','httpx>=0.27','python-jose[cryptography]>=3.3','prometheus-client>=0.20','jsonschema==4.26.0','cryptography==46.0.7']
+name = "unicare-terminology"
+version = "0.1.0"
+description = "FHIR R4 clinical terminology server and pinned concept crosswalk engine (ICD / LOINC / SNOMED / OMOP)"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "UnicareMind", email = "opensource@unicaremind.com"}]
+requires-python = ">=3.12"
+keywords = ["healthcare", "fhir", "terminology", "icd10", "loinc", "snomed", "omop"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Healthcare Industry",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: Apache Software License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+  "pydantic>=2.10",
+  "pyyaml>=6.0",
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+  "lxml>=5.0",
+  "rdflib>=7.0",
+  "httpx>=0.27",
+  "python-jose[cryptography]>=3.3",
+  "prometheus-client>=0.20",
+  "jsonschema==4.26.0",
+  "cryptography==46.0.7",
+]
+
+[project.urls]
+Homepage = "https://github.com/unicaremind/unicare-terminology"
+Repository = "https://github.com/unicaremind/unicare-terminology"
+Issues = "https://github.com/unicaremind/unicare-terminology/issues"
+
 [tool.setuptools.packages.find]
-where=['src']
+where = ["src"]
+
 [tool.setuptools.package-data]
-unicare_terminology = ['data/**/*.yaml', 'data/**/*.jsonl', 'data/**/*.md', 'contracts/*.json']
+unicare_terminology = ["data/**/*.yaml", "data/**/*.jsonl", "data/**/*.md", "contracts/*.json"]
+
 [project.optional-dependencies]
-nats = ['nats-py>=2.9']
-postgres = ['psycopg[binary]>=3.2','asyncpg>=0.30']
+nats = ["nats-py>=2.9"]
+postgres = ["psycopg[binary]>=3.2", "asyncpg>=0.30"]
